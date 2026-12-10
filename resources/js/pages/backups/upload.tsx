@@ -191,7 +191,12 @@ export default function UploadBackup() {
                         </div>
                         {hasFiles && (
                             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                                {selectedFiles.map((file, index) => (
+                                <Checkbox
+    id="redact-sensitive-info"
+    checked={aiAnalyses.redactSensitiveInfo}
+    onCheckedChange={(checked) => setAiAnalyses((prev) => ({ ...prev, redactSensitiveInfo: checked }))}
+/> // Redact Sensitive Information checkbox
+{selectedFiles.map((file, index) => (
                                     <div
                                         key={`${file.name}-${file.lastModified}`}
                                         className="flex items-center gap-3 rounded-lg border border-border bg-muted/40 p-3"
